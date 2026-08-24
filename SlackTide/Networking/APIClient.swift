@@ -5,7 +5,7 @@ import UIKit
 
 enum APIConfig {
 
-    static let defaultBaseURL = "https://slacktide.store"
+    static let defaultBaseURL = "https://tide-app.online"
 
     private static let overrideKey = "slacktide.api.baseURL"
 

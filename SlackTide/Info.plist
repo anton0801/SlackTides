@@ -4,20 +4,18 @@
 <dict>
 	<key>NSAppTransportSecurity</key>
 	<dict>
-		<key>NSAllowsLocalNetworking</key>
+		<key>NSAllowsArbitraryLoads</key>
 		<true/>
 	</dict>
+	<key>STAppleAppID</key>
+	<string>6802784609</string>
+	<key>STAppsFlyerDevKey</key>
+	<string>Xp6spekvTxZEAjCYR6KmNT</string>
+	<key>STRigKey</key>
+	<string></string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
 	</array>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>Slack Tide uses this to measure which campaign brought you here. You can decline and the app works the same.</string>
-	<key>STAppsFlyerDevKey</key>
-	<string>Xp6spekvTxZEAjCYR6KmNT</string>
-	<key>STAppleAppID</key>
-	<string>6802784609</string>
-	<key>STRigKey</key>
-	<string></string>
 </dict>
 </plist>

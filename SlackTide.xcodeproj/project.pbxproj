@@ -392,6 +392,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "Give permission to make photos in application with your catches and spots.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Slack Tide uses your location to centre the map on you and to work out the distance to your spots. Nothing leaves the device.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save catch photos back to your library.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Slack Tide uses this to measure which campaign brought you here. You can decline and the app works the same.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
@@ -436,6 +437,7 @@
 				INFOPLIST_KEY_NSCameraUsageDescription = "Give permission to make photos in application with your catches and spots.";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Slack Tide uses your location to centre the map on you and to work out the distance to your spots. Nothing leaves the device.";
 				INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription = "Save catch photos back to your library.";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Slack Tide uses this to measure which campaign brought you here. You can decline and the app works the same.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphonesimulator*]" = YES;
 				"INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents[sdk=iphoneos*]" = YES;
