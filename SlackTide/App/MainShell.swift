@@ -34,9 +34,24 @@ struct MainShell: View {
     @State private var tab: AppTab = .home
     @State private var showOnWater = false
 
+    private var tabArtwork: String {
+        switch tab {
+        case .home: return "slot-fish"
+        case .spots: return "slot-compass"
+        case .trips: return "slot-chest"
+        case .gear: return "slot-lure"
+        case .insights: return "slot-trident"
+        }
+    }
+
     var body: some View {
         ZStack(alignment: .bottom) {
             TideBackground()
+
+            SlotAccent(asset: tabArtwork, size: 170, opacity: 0.11)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(.trailing, -20)
+                .padding(.bottom, 78)
 
             Group {
                 switch tab {

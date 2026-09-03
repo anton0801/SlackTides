@@ -175,6 +175,10 @@ struct HomeView: View {
                     }
                 }
             }
+            .background(alignment: .topTrailing) {
+                SlotAccent(asset: "slot-fish", size: 92, opacity: 0.18)
+                    .offset(x: 14, y: -18)
+            }
         }
     }
 
@@ -202,6 +206,10 @@ struct HomeView: View {
                     Spacer(minLength: 0)
                     RatingBubble(value: store.spotRating(pair.spot.id))
                 }
+            }
+            .background(alignment: .bottomTrailing) {
+                SlotAccent(asset: "slot-anchor", size: 76, opacity: 0.14)
+                    .offset(x: 12, y: 12)
             }
         }
     }

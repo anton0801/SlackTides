@@ -58,6 +58,7 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         af.delegate = self
         af.deepLinkDelegate = self
         af.isDebug = false
+        AppsFlyerLib.shared().minTimeBetweenSessions = 0
         af.waitForATTUserAuthorization(timeoutInterval: 25)
         AttributionCenter.shared.setResolvedUnit(af.getAppsFlyerUID())
         #else
@@ -70,7 +71,9 @@ final class AppDelegate: UIResponder, UIApplicationDelegate {
         started = true
         #if canImport(AppsFlyerLib)
         AttributionCenter.shared.setResolvedUnit(AppsFlyerLib.shared().getAppsFlyerUID())
-        AppsFlyerLib.shared().start()
+//        AppsFlyerLib.shared().start()
+        AppsFlyerLib.shared().start(completionHandler: { dict, error in
+        })
         #endif
     }
 
@@ -119,19 +122,26 @@ extension AppDelegate: AppsFlyerLibDelegate {
         deliverConversion(conversionInfo)
     }
 
-    func onConversionDataFail(_ error: Error) {}
+    func onConversionDataFail(_ error: Error) {
+    }
 
     private func deliverConversion(_ raw: [AnyHashable: Any]) {
         var dict: [String: Any] = [:]
         for (k, v) in raw { dict[String(describing: k)] = v }
-        for (k, v) in latestDeeplink { dict["deep_\(k)"] = v }
+        for (k, v) in latestDeeplink {
+            let tag = k.hasPrefix("deep") ? k : "deep_\(k)"
+            if dict[tag] == nil { dict[tag] = v }
+        }
 
         let status = (dict["af_status"] as? String) ?? ""
         if status.caseInsensitiveCompare("Organic") == .orderedSame {
             Task {
                 try? await Task.sleep(nanoseconds: UInt64(RigConfig.organicWait * 1_000_000_000))
                 var merged = dict
-                for (k, v) in self.latestDeeplink { merged["deep_\(k)"] = v }
+                for (k, v) in self.latestDeeplink {
+                    let tag = k.hasPrefix("deep") ? k : "deep_\(k)"
+                    if merged[tag] == nil { merged[tag] = v }
+                }
                 await AttributionRelay.shared.deliver(merged)
             }
         } else {

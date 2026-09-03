@@ -11,6 +11,22 @@ struct TideBackground: View {
     }
 }
 
+/// Light, non-interactive game-art flourishes. They only decorate screens and never carry state.
+struct SlotAccent: View {
+    let asset: String
+    var size: CGFloat = 88
+    var opacity: Double = 0.22
+
+    var body: some View {
+        Image(asset)
+            .resizable()
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .opacity(opacity)
+            .allowsHitTesting(false)
+    }
+}
+
 /// The one dark screen: on the water.
 struct NightBackground: View {
     var body: some View {
@@ -331,6 +347,10 @@ struct ScreenScaffold<Content: View>: View {
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 130)
+            .background(alignment: .topTrailing) {
+                SlotAccent(asset: "slot-compass", size: 118, opacity: 0.16)
+                    .offset(x: 14, y: -12)
+            }
         }
     }
 }

@@ -19,11 +19,16 @@ final class NetworkGate: ObservableObject {
             Task { @MainActor in
                 guard let self else { return }
                 let offline = path.status != .satisfied
-                let wasOffline = self.isOffline
-                self.isOffline = offline
-                if wasOffline && !offline {
-                    self.onRestore?()
+                if !self.isOffline {
+                    if offline {
+                        self.isOffline = true
+                    }
                 }
+//                let wasOffline = self.isOffline
+//                self.isOffline = offline
+//                if wasOffline && !offline {
+//                    self.onRestore?()
+//                }
             }
         }
         m.start(queue: queue)

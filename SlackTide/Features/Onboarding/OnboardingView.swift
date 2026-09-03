@@ -9,25 +9,29 @@ struct OnboardingView: View {
             title: "Fish Do Not\nRead Calendars",
             body: "A national bite calendar gives the same answer to everyone. But the lake twenty minutes away and the river an hour away are not obeying the same things on the same morning.\n\nSlack Tide works out a window for one spot, on one day, from what is happening at that spot.",
             accent: Palette.teal,
-            seed: 2
+            seed: 2,
+            artwork: "onboarding-zeus"
         ),
         OnboardingPage(
             title: "Pressure Falling\nIs the Signal",
             body: "It is not the number on the barometer that matters. It is which way it has been going for the last day.\n\nA steady 1004 hPa and a 1004 hPa that has dropped nine points since last night are two different days. The app reads the trend, not the reading, and tells you which one you have.",
             accent: Palette.coral,
-            seed: 5
+            seed: 5,
+            artwork: "onboarding-storm"
         ),
         OnboardingPage(
             title: "Your Spot Knows\nBetter Than a Table",
             body: "Every catch you log keeps the conditions it happened in. So does every blank.\n\nAfter a handful of trips the app stops quoting the general model at you and starts telling you what has actually worked on your water — including the winds that have never produced a thing.",
             accent: Palette.sun,
-            seed: 8
+            seed: 8,
+            artwork: "onboarding-oracle"
         ),
         OnboardingPage(
             title: "Add Your\nFirst Spot",
             body: "A spot is where everything hangs off: the window, the trip, the gear check, the catches, the record.\n\nNo account, no sign-up. Set your profile, drop one pin, and the app starts working.",
             accent: Palette.catchMark,
-            seed: 11
+            seed: 11,
+            artwork: "onboarding-harbor"
         )
     ]
 
@@ -77,6 +81,7 @@ private struct OnboardingPage {
     let body: String
     let accent: Color
     let seed: Int
+    let artwork: String
 }
 
 private struct OnboardingPageView: View {
@@ -87,9 +92,18 @@ private struct OnboardingPageView: View {
             Spacer(minLength: 10)
 
             ZStack {
+                Image(page.artwork)
+                    .resizable()
+                    .scaledToFill()
+                    .frame(height: 224)
+                    .clipped()
+                    .mask(RoundedRectangle(cornerRadius: 28, style: .continuous))
+                    .overlay(RoundedRectangle(cornerRadius: 28, style: .continuous)
+                        .stroke(page.accent.opacity(0.7), lineWidth: 2))
                 Bathymetry(rings: 7, seed: page.seed, color: page.accent, opacity: 0.35,
                            center: UnitPoint(x: 0.62, y: 0.5), spread: 0.9)
-                    .frame(height: 190)
+                    .frame(height: 224)
+                    .clipShape(RoundedRectangle(cornerRadius: 28, style: .continuous))
             }
             .frame(maxWidth: .infinity)
 
