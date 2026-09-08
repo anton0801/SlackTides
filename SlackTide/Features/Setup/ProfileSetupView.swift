@@ -82,7 +82,7 @@ struct ProfileSetupView: View {
                                 profile.homeLongitude = nil
                             }
                         } else {
-                            SecondaryButton(title: locator.isWorking ? "Finding you…" : "Use my location") {
+                            SecondaryButton(title: locator.isWorking ? "Finding you…" : "Continue") {
                                 locator.requestOnce()
                             }
                         }
